@@ -119,9 +119,9 @@ export default function PortfolioPage() {
           </div>
           <div className="flex items-center gap-2">
             <a
-              href="https://contra.com"
+              href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 border border-[#18181B] px-3 py-2.5 text-[9px] font-medium text-[#18181B] transition hover:border-emerald-700 hover:bg-emerald-700 hover:text-white sm:px-4 sm:text-[10px]"
             >
               Book on Contra <ArrowUpRight size={12} />
@@ -154,7 +154,7 @@ export default function PortfolioPage() {
             <p className="mb-6 flex items-center gap-3 text-[9px] font-medium uppercase tracking-[0.2em] text-emerald-700">
               <span className="h-px w-6 bg-emerald-600" /> Independent designer & frontend engineer
             </p>
-            <h1 className="max-w-[800px] font-serif text-[clamp(3.2rem,7.3vw,6.6rem)] font-normal leading-[0.97] tracking-[-0.03em] text-[#18181B]">
+            <h1 className="max-w-[800px] font-serif text-4xl font-normal leading-[0.97] tracking-[-0.03em] text-[#18181B] sm:text-5xl lg:text-6xl">
               Designing &amp; building high-converting web experiences in{" "}
               <span className="italic text-emerald-700">48 hours.</span>
             </h1>
@@ -165,7 +165,7 @@ export default function PortfolioPage() {
               <a href="#work" className="group inline-flex items-center justify-center gap-2 bg-[#18181B] px-5 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700">
                 Explore selected work <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
               </a>
-              <a href="https://contra.com" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 border border-[#E4E4E7] px-5 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-zinc-700 transition hover:border-emerald-700 hover:text-emerald-700">
+              <a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-[#E4E4E7] px-5 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-zinc-700 transition hover:border-emerald-700 hover:text-emerald-700">
                 Hire on Contra <ArrowUpRight size={13} />
               </a>
             </div>
@@ -295,7 +295,7 @@ export default function PortfolioPage() {
             <p className="mt-5 max-w-[610px] text-xs leading-6 text-zinc-500">
               Working across product design and frontend development means fewer handoffs and more attention where it counts. From the first conversation to a polished, responsive build, I keep the whole experience in view.
             </p>
-            <a href="https://contra.com" target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.13em] text-emerald-700 transition hover:text-emerald-900">Let&apos;s make something useful <ArrowUpRight size={12} /></a>
+            <a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.13em] text-emerald-700 transition hover:text-emerald-900">Let&apos;s make something useful <ArrowUpRight size={12} /></a>
           </div>
         </section>
 
@@ -324,7 +324,7 @@ export default function PortfolioPage() {
           <p className="mb-4 text-[9px] font-medium uppercase tracking-[0.2em] text-emerald-700">Have something in mind?</p>
           <h2 className="mx-auto max-w-[740px] font-serif text-4xl leading-[1.05] tracking-[-0.05em] sm:text-6xl">Let&apos;s make your next launch feel inevitable.</h2>
           <p className="mx-auto mt-4 max-w-[420px] text-xs leading-5 text-zinc-500">A good first conversation can make the whole project clearer.</p>
-          <a href="https://contra.com" target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 bg-emerald-700 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-800">Book on Contra <ArrowUpRight size={13} /></a>
+          <a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 bg-emerald-700 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-800">Book on Contra <ArrowUpRight size={13} /></a>
         </section>
       </main>
 
@@ -332,7 +332,7 @@ export default function PortfolioPage() {
         <div className="mx-auto max-w-[1280px] px-5 py-9 sm:px-8 lg:px-12">
           <div className="grid gap-8 border-b border-zinc-300 pb-8 sm:grid-cols-[1.1fr_0.9fr_1fr]">
             <div><a href="#top" className="text-[10px] font-semibold tracking-[0.13em]">TIMILEYIN ADEBAYO</a><p className="mt-2 max-w-[220px] text-[9px] leading-5 text-zinc-500">Independent web designer &amp; frontend engineer. Building the next good thing.</p></div>
-            <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Around the web</h3><div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[9px] text-zinc-600"><a href="https://contra.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-emerald-700">Contra <ArrowUpRight size={10} /></a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-emerald-700">LinkedIn <ArrowUpRight size={10} /></a></div></div>
+            <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Around the web</h3><div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[9px] text-zinc-600"><a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-emerald-700">Contra <ArrowUpRight size={10} /></a><a href="https://www.linkedin.com/in/timileyinadebayo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-emerald-700">LinkedIn <ArrowUpRight size={10} /></a></div></div>
             <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Live builds</h3><div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[9px] text-zinc-600"><Link href="/pulseflow" className="hover:text-emerald-700">PulseFlow</Link><Link href="/vanguard" className="hover:text-emerald-700">Vanguard</Link><Link href="/stays" className="hover:text-emerald-700">Aether Stays</Link><Link href="/kuro" className="hover:text-emerald-700">Kuro</Link></div></div>
           </div>
           <div className="flex flex-col justify-between gap-2 pt-5 text-[8px] text-zinc-400 sm:flex-row"><p>© 2026 Timileyin Adebayo. Thoughtfully made.</p><a href="#top" className="transition hover:text-zinc-700">Back to the beginning ↑</a></div>
