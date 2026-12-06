@@ -16,6 +16,11 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 
+const CONTRA_URL = "https://contra.com";
+
+type ProjectCategory = "SaaS & Agency" | "Hospitality & Retail";
+type ProjectFilter = "All (4)" | ProjectCategory;
+
 const projects = [
   {
     number: "01",
@@ -30,6 +35,7 @@ const projects = [
       "A sharp hierarchy moves the story from product promise to live workflow proof, so the value feels tangible before the first scroll. Confident type and a focused conversion path give a complex AI product a clear, memorable point of entry.",
     imageTint: "bg-[#d9e1d8]",
     mark: "pf.",
+    group: "SaaS & Agency",
   },
   {
     number: "02",
@@ -44,6 +50,7 @@ const projects = [
       "An editorial type system gives a specialist studio the authority of a considered publication, not another agency template. Case studies lead with outcomes and a restrained booking flow turns credibility into a confident next step.",
     imageTint: "bg-[#dce2d7]",
     mark: "VS.",
+    group: "SaaS & Agency",
   },
   {
     number: "03",
@@ -58,6 +65,7 @@ const projects = [
       "Large, immersive photography and quiet typography make each home feel like a destination before a detail is read. A compact search-to-stay journey reduces friction, while considered property stories build the desire to book.",
     imageTint: "bg-[#e4d9cc]",
     mark: "A.",
+    group: "Hospitality & Retail",
   },
   {
     number: "04",
@@ -72,8 +80,11 @@ const projects = [
       "A high-contrast product story treats the headphones like an object of craft, balancing dramatic imagery with precise technical details. Finish selection and a persistent order path keep the experience tactile while making purchase decisions feel effortless.",
     imageTint: "bg-[#dfdcd5]",
     mark: "K.",
+    group: "Hospitality & Retail",
   },
 ];
+
+const projectFilters: ProjectFilter[] = ["All (4)", "SaaS & Agency", "Hospitality & Retail"];
 
 const principles = [
   {
@@ -96,8 +107,42 @@ const principles = [
   },
 ];
 
+const packages = [
+  {
+    name: "Starter Launch",
+    price: "$90",
+    delivery: "48-Hour Delivery",
+    description: "A focused, conversion-ready home for your next idea.",
+    features: [
+      "Custom responsive landing page",
+      "Next.js & Tailwind UI",
+      "Interactive sections",
+      "Waitlist or contact form",
+      "Live Netlify / Vercel deployment",
+    ],
+  },
+  {
+    name: "Full-Stack Launch",
+    price: "$180",
+    delivery: "4-Day Delivery",
+    description: "A complete, connected foundation for your product.",
+    features: [
+      "Multi-page responsive website",
+      "Supabase database & auth integration",
+      "Custom domain + Cloudflare SSL setup",
+      "Full GitHub handoff",
+    ],
+  },
+];
+
 export default function PortfolioPage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All (4)");
+  const [mobileBookingVisible, setMobileBookingVisible] = useState(true);
+  const visibleProjects =
+    activeFilter === "All (4)"
+      ? projects
+      : projects.filter((project) => project.group === activeFilter);
 
   return (
     <div
@@ -106,27 +151,28 @@ export default function PortfolioPage() {
     >
       <header className="sticky top-0 z-50 border-b border-[#E4E4E7] bg-[#FAF9F6]/95 backdrop-blur-md">
         <nav className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          <a href="#top" className="group flex items-center gap-2.5" aria-label="Timileyin Adebayo home">
+          <a href="#top" className="group flex min-h-11 items-center gap-2.5" aria-label="Timileyin Adebayo home">
             <span className="flex h-8 w-8 items-center justify-center bg-[#18181B] text-[10px] font-medium tracking-tight text-white transition group-hover:bg-emerald-700">
               TA
             </span>
             <span className="text-[10px] font-semibold tracking-[0.13em] sm:text-[11px]">TIMILEYIN ADEBAYO</span>
           </a>
-          <div className="hidden items-center gap-8 text-[10px] text-zinc-500 md:flex">
-            <a href="#work" className="transition hover:text-emerald-700">Selected Work</a>
-            <a href="#process" className="transition hover:text-emerald-700">Process</a>
-            <a href="#about" className="transition hover:text-emerald-700">About</a>
+          <div className="hidden items-center gap-6 text-[10px] text-zinc-500 md:flex">
+            <a href="#work" className="flex min-h-11 items-center transition hover:text-emerald-700">Selected Work</a>
+            <a href="#services" className="flex min-h-11 items-center transition hover:text-emerald-700">Services</a>
+            <a href="#process" className="flex min-h-11 items-center transition hover:text-emerald-700">Process</a>
+            <a href="#about" className="flex min-h-11 items-center transition hover:text-emerald-700">About</a>
           </div>
           <div className="flex items-center gap-2">
             <a
-              href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju"
+              href={CONTRA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-[#18181B] px-3 py-2.5 text-[9px] font-medium text-[#18181B] transition hover:border-emerald-700 hover:bg-emerald-700 hover:text-white sm:px-4 sm:text-[10px]"
+              className="hidden min-h-11 items-center gap-1.5 border border-[#18181B] px-4 text-[10px] font-medium text-[#18181B] transition hover:border-emerald-700 hover:bg-emerald-700 hover:text-white md:inline-flex"
             >
               Book on Contra <ArrowUpRight size={12} />
             </a>
-            <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)} className="flex h-9 w-9 items-center justify-center border border-[#E4E4E7] text-zinc-700 md:hidden">
+            <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)} className="flex h-11 w-11 items-center justify-center border border-[#E4E4E7] text-zinc-700 md:hidden">
               {menuOpen ? <X size={15} /> : <Menu size={15} />}
             </button>
           </div>
@@ -134,10 +180,11 @@ export default function PortfolioPage() {
         <AnimatePresence>
           {menuOpen && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-[#E4E4E7] bg-[#FAF9F6] md:hidden">
-              <div className="grid grid-cols-3 gap-1 px-5 py-3 text-center text-[10px] text-zinc-600">
-                {[["Selected Work", "#work"], ["Process", "#process"], ["About", "#about"]].map(([label, href]) => (
-                  <a key={href} href={href} onClick={() => setMenuOpen(false)} className="px-2 py-3 transition hover:bg-white hover:text-emerald-700">{label}</a>
+              <div className="space-y-1 px-5 py-3 text-[11px] text-zinc-600">
+                {[["Selected Work", "#work"], ["Services", "#services"], ["Process", "#process"], ["About", "#about"]].map(([label, href]) => (
+                  <a key={href} href={href} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center px-3 transition hover:bg-white hover:text-emerald-700">{label}</a>
                 ))}
+                <a href={CONTRA_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center justify-between bg-[#18181B] px-3 text-white transition hover:bg-emerald-700">Book on Contra <ArrowUpRight size={13} /></a>
               </div>
             </motion.div>
           )}
@@ -162,10 +209,10 @@ export default function PortfolioPage() {
               I bring product thinking and frontend craft together to make the internet&apos;s next great first impression. Built with Next.js, TypeScript, and Tailwind CSS—finished with a close eye for the details.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href="#work" className="group inline-flex items-center justify-center gap-2 bg-[#18181B] px-5 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700">
+              <a href="#work" className="group inline-flex min-h-11 items-center justify-center gap-2 bg-[#18181B] px-5 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700">
                 Explore selected work <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
               </a>
-              <a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-[#E4E4E7] px-5 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-zinc-700 transition hover:border-emerald-700 hover:text-emerald-700">
+              <a href={CONTRA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 border border-[#E4E4E7] px-5 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-zinc-700 transition hover:border-emerald-700 hover:text-emerald-700">
                 Hire on Contra <ArrowUpRight size={13} />
               </a>
             </div>
@@ -221,10 +268,39 @@ export default function PortfolioPage() {
             </div>
             <p className="max-w-[330px] text-xs leading-5 text-zinc-500">Each project is designed to feel distinct, make its value clear, and move people toward the next step.</p>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {projects.map((project, index) => (
+          <div className="mt-8 flex flex-wrap gap-2">
+            {projectFilters.map((filter) => {
+              const isActive = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveFilter(filter)}
+                  className={`relative inline-flex min-h-11 items-center overflow-hidden rounded-full border px-4 text-[10px] transition ${
+                    isActive
+                      ? "border-[#18181B] text-white"
+                      : "border-[#E4E4E7] bg-white/70 text-zinc-600 hover:border-zinc-400 hover:text-zinc-900"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="portfolio-filter"
+                      className="absolute inset-0 rounded-full bg-[#18181B]"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative z-10">{filter}</span>
+                </button>
+              );
+            })}
+          </div>
+          <motion.div layout className="mt-5 grid gap-6 md:grid-cols-2">
+            <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, index) => (
               <motion.article
                 key={project.name}
+                layout
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -249,13 +325,14 @@ export default function PortfolioPage() {
                     <span className="hidden h-8 w-8 items-center justify-center border border-[#E4E4E7] text-zinc-400 transition group-hover:border-emerald-700 group-hover:text-emerald-700 sm:flex"><MoveUpRight size={14} /></span>
                   </div>
                   <p className="mt-4 max-w-[560px] text-xs leading-6 text-zinc-500">{project.rationale}</p>
-                  <Link href={project.href} className="mt-6 inline-flex items-center gap-2 border-b border-zinc-300 pb-2 text-[9px] font-medium uppercase tracking-[0.13em] text-zinc-800 transition hover:border-emerald-700 hover:text-emerald-700">
+                  <Link href={project.href} className="mt-5 inline-flex min-h-11 items-center gap-2 border-b border-zinc-300 pb-2 text-[9px] font-medium uppercase tracking-[0.13em] text-zinc-800 transition hover:border-emerald-700 hover:text-emerald-700">
                     Open Live Build <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </motion.article>
             ))}
-          </div>
+            </AnimatePresence>
+          </motion.div>
         </section>
 
         <section id="process" className="scroll-mt-20 border-y border-[#E4E4E7] bg-[#F0EFEA]">
@@ -295,7 +372,7 @@ export default function PortfolioPage() {
             <p className="mt-5 max-w-[610px] text-xs leading-6 text-zinc-500">
               Working across product design and frontend development means fewer handoffs and more attention where it counts. From the first conversation to a polished, responsive build, I keep the whole experience in view.
             </p>
-            <a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.13em] text-emerald-700 transition hover:text-emerald-900">Let&apos;s make something useful <ArrowUpRight size={12} /></a>
+            <a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center gap-2 text-[9px] font-medium uppercase tracking-[0.13em] text-emerald-700 transition hover:text-emerald-900">Let&apos;s make something useful <ArrowUpRight size={12} /></a>
           </div>
         </section>
 
@@ -320,24 +397,85 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        <section id="services" className="scroll-mt-20 border-y border-[#E4E4E7] bg-[#F0EFEA]">
+          <div className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8 lg:px-12">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div>
+                <p className="mb-4 flex items-center gap-3 text-[9px] font-medium uppercase tracking-[0.2em] text-emerald-700"><span className="h-px w-6 bg-emerald-600" /> Clear scope. Clear investment.</p>
+                <h2 className="font-serif text-4xl tracking-[-0.05em] sm:text-5xl">A good place to start.</h2>
+              </div>
+              <p className="max-w-[340px] text-xs leading-5 text-zinc-500">Fixed-price launches with thoughtful design, careful engineering, and a real delivery date.</p>
+            </div>
+            <div className="mt-9 grid gap-5 lg:grid-cols-2">
+              {packages.map((item, index) => (
+                <motion.article
+                  key={item.name}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.42, delay: index * 0.08 }}
+                  className="border border-[#E4E4E7] bg-[#FAF9F6] p-6 sm:p-8"
+                >
+                  <div className="flex items-start justify-between gap-4 border-b border-[#E4E4E7] pb-5">
+                    <div><p className="text-[8px] font-medium uppercase tracking-[0.16em] text-emerald-700">{item.delivery}</p><h3 className="mt-2 font-serif text-2xl tracking-tight">{item.name}</h3><p className="mt-2 text-[10px] text-zinc-500">{item.description}</p></div>
+                    <p className="font-serif text-3xl tracking-tight text-[#18181B]">{item.price}</p>
+                  </div>
+                  <ul className="mt-5 space-y-3">
+                    {item.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5 text-[10px] leading-5 text-zinc-600">
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800"><ArrowRight size={9} /></span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={CONTRA_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-[#18181B] px-5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700">
+                    Book {item.name} <ArrowUpRight size={12} />
+                  </a>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="mx-auto max-w-[1280px] px-5 py-24 text-center sm:px-8 lg:px-12">
           <p className="mb-4 text-[9px] font-medium uppercase tracking-[0.2em] text-emerald-700">Have something in mind?</p>
           <h2 className="mx-auto max-w-[740px] font-serif text-4xl leading-[1.05] tracking-[-0.05em] sm:text-6xl">Let&apos;s make your next launch feel inevitable.</h2>
           <p className="mx-auto mt-4 max-w-[420px] text-xs leading-5 text-zinc-500">A good first conversation can make the whole project clearer.</p>
-          <a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 bg-emerald-700 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-800">Book on Contra <ArrowUpRight size={13} /></a>
+          <a href={CONTRA_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center gap-2 bg-emerald-700 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-800">Book on Contra <ArrowUpRight size={13} /></a>
         </section>
       </main>
 
       <footer className="border-t border-[#E4E4E7] bg-[#F0EFEA]">
-        <div className="mx-auto max-w-[1280px] px-5 py-9 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 py-9 pb-24 sm:px-8 sm:pb-24 lg:px-12 md:pb-9">
           <div className="grid gap-8 border-b border-zinc-300 pb-8 sm:grid-cols-[1.1fr_0.9fr_1fr]">
-            <div><a href="#top" className="text-[10px] font-semibold tracking-[0.13em]">TIMILEYIN ADEBAYO</a><p className="mt-2 max-w-[220px] text-[9px] leading-5 text-zinc-500">Independent web designer &amp; frontend engineer. Building the next good thing.</p></div>
-            <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Around the web</h3><div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[9px] text-zinc-600"><a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-emerald-700">Contra <ArrowUpRight size={10} /></a><a href="https://www.linkedin.com/in/timileyinadebayo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-emerald-700">LinkedIn <ArrowUpRight size={10} /></a></div></div>
-            <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Live builds</h3><div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[9px] text-zinc-600"><Link href="/pulseflow" className="hover:text-emerald-700">PulseFlow</Link><Link href="/vanguard" className="hover:text-emerald-700">Vanguard</Link><Link href="/stays" className="hover:text-emerald-700">Aether Stays</Link><Link href="/kuro" className="hover:text-emerald-700">Kuro</Link></div></div>
+            <div><a href="#top" className="inline-flex min-h-11 items-center text-[10px] font-semibold tracking-[0.13em]">TIMILEYIN ADEBAYO</a><p className="mt-2 max-w-[220px] text-[9px] leading-5 text-zinc-500">Independent web designer &amp; frontend engineer. Building the next good thing.</p></div>
+            <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Around the web</h3><div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[9px] text-zinc-600"><a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 px-1 hover:text-emerald-700">Contra <ArrowUpRight size={10} /></a><a href="https://www.linkedin.com/in/timileyinadebayo" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 px-1 hover:text-emerald-700">LinkedIn <ArrowUpRight size={10} /></a></div></div>
+            <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Live builds</h3><div className="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-[9px] text-zinc-600"><Link href="/pulseflow" className="inline-flex min-h-11 items-center px-1 hover:text-emerald-700">PulseFlow</Link><Link href="/vanguard" className="inline-flex min-h-11 items-center px-1 hover:text-emerald-700">Vanguard</Link><Link href="/stays" className="inline-flex min-h-11 items-center px-1 hover:text-emerald-700">Aether Stays</Link><Link href="/kuro" className="inline-flex min-h-11 items-center px-1 hover:text-emerald-700">Kuro</Link></div></div>
           </div>
-          <div className="flex flex-col justify-between gap-2 pt-5 text-[8px] text-zinc-400 sm:flex-row"><p>© 2026 Timileyin Adebayo. Thoughtfully made.</p><a href="#top" className="transition hover:text-zinc-700">Back to the beginning ↑</a></div>
+          <div className="flex flex-col justify-between gap-2 pt-5 text-[8px] text-zinc-400 sm:flex-row"><p>© 2026 Timileyin Adebayo. Thoughtfully made.</p><a href="#top" className="inline-flex min-h-11 items-center transition hover:text-zinc-700">Back to the beginning ↑</a></div>
         </div>
       </footer>
+      <AnimatePresence>
+        {mobileBookingVisible && (
+          <motion.aside
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 18 }}
+            className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+          >
+            <div className="mx-auto flex max-w-md items-center justify-between gap-3 border border-white/70 bg-[#FAF9F6]/90 px-4 py-2 shadow-[0_8px_32px_rgba(24,24,27,0.12)] backdrop-blur-xl">
+              <div className="flex min-h-11 min-w-0 items-center gap-2.5">
+                <span className="relative flex h-2 w-2 shrink-0"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-40" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" /></span>
+                <span className="truncate text-[10px] text-zinc-600">Available for 48h builds</span>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <a href={CONTRA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-1 bg-emerald-700 px-4 text-[10px] font-medium text-white transition hover:bg-emerald-800">Book <ArrowRight size={12} /></a>
+                <button type="button" onClick={() => setMobileBookingVisible(false)} aria-label="Dismiss booking bar" className="flex h-11 w-11 items-center justify-center text-zinc-400 transition hover:text-zinc-800"><X size={14} /></button>
+              </div>
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
