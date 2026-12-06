@@ -16,7 +16,8 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 
-const CONTRA_URL = "https://contra.com";
+const CONTRA_URL =
+  "https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju";
 
 type ProjectCategory = "SaaS & Agency" | "Hospitality & Retail";
 type ProjectFilter = "All (4)" | ProjectCategory;
@@ -374,7 +375,7 @@ export default function PortfolioPage() {
             <p className="mt-5 max-w-[610px] text-xs leading-6 text-zinc-500">
               Working across product design and frontend development means fewer handoffs and more attention where it counts. From the first conversation to a polished, responsive build, I keep the whole experience in view.
             </p>
-            <a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center gap-2 text-[9px] font-medium uppercase tracking-[0.13em] text-emerald-700 transition hover:text-emerald-900">Let&apos;s make something useful <ArrowUpRight size={12} /></a>
+            <a href={CONTRA_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center gap-2 text-[9px] font-medium uppercase tracking-[0.13em] text-emerald-700 transition hover:text-emerald-900">Let&apos;s make something useful <ArrowUpRight size={12} /></a>
           </div>
         </section>
 
@@ -451,7 +452,7 @@ export default function PortfolioPage() {
         <div className="mx-auto max-w-[1280px] px-5 py-9 pb-24 sm:px-8 sm:pb-24 lg:px-12 md:pb-9">
           <div className="grid gap-8 border-b border-zinc-300 pb-8 sm:grid-cols-[1.1fr_0.9fr_1fr]">
             <div><a href="#top" className="inline-flex min-h-11 items-center text-[10px] font-semibold tracking-[0.13em]">TIMILEYIN ADEBAYO</a><p className="mt-2 max-w-[220px] text-[9px] leading-5 text-zinc-500">Independent web designer &amp; frontend engineer. Building the next good thing.</p></div>
-            <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Around the web</h3><div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[9px] text-zinc-600"><a href="https://contra.com/timileyin_adebayo_rusvvtju?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=timileyin_adebayo_rusvvtju" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 px-1 hover:text-emerald-700">Contra <ArrowUpRight size={10} /></a><a href="https://www.linkedin.com/in/timileyinadebayo" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 px-1 hover:text-emerald-700">LinkedIn <ArrowUpRight size={10} /></a></div></div>
+            <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Around the web</h3><div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[9px] text-zinc-600"><a href={CONTRA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 px-1 hover:text-emerald-700">Contra <ArrowUpRight size={10} /></a><a href="https://www.linkedin.com/in/timileyinadebayo" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 px-1 hover:text-emerald-700">LinkedIn <ArrowUpRight size={10} /></a></div></div>
             <div><h3 className="text-[8px] uppercase tracking-[0.16em] text-zinc-400">Live builds</h3><div className="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-[9px] text-zinc-600"><Link href="/pulseflow" className="inline-flex min-h-11 items-center px-1 hover:text-emerald-700">PulseFlow</Link><Link href="/vanguard" className="inline-flex min-h-11 items-center px-1 hover:text-emerald-700">Vanguard</Link><Link href="/stays" className="inline-flex min-h-11 items-center px-1 hover:text-emerald-700">Aether Stays</Link><Link href="/kuro" className="inline-flex min-h-11 items-center px-1 hover:text-emerald-700">Kuro</Link></div></div>
           </div>
           <div className="flex flex-col justify-between gap-2 pt-5 text-[8px] text-zinc-400 sm:flex-row"><p>© 2026 Timileyin Adebayo. Thoughtfully made.</p><a href="#top" className="inline-flex min-h-11 items-center transition hover:text-zinc-700">Back to the beginning ↑</a></div>
