@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PulseFlow AI — Work that moves itself",
+  title: "Timileyin Adebayo — Web Designer & Frontend Engineer",
   description:
-    "The autonomous workflow layer that turns busywork into momentum. Meet PulseFlow AI.",
+    "Independent web designer and frontend engineer building considered, high-converting digital experiences.",
 };
 
 export default function RootLayout({
