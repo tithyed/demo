@@ -110,6 +110,7 @@ const principles = [
 const packages = [
   {
     name: "Starter Launch",
+    href: "https://contra.com/s/YMggZEOs-custom-startup-landing-page-in-48-hours",
     price: "$90",
     delivery: "48-Hour Delivery",
     description: "A focused, conversion-ready home for your next idea.",
@@ -123,6 +124,7 @@ const packages = [
   },
   {
     name: "Full-Stack Launch",
+    href: "https://contra.com/s/2EeMXve2-full-stack-website-supabase-and-cloudflare-launch",
     price: "$180",
     delivery: "4-Day Delivery",
     description: "A complete, connected foundation for your product.",
@@ -428,8 +430,8 @@ export default function PortfolioPage() {
                       </li>
                     ))}
                   </ul>
-                  <a href={CONTRA_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-[#18181B] px-5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700">
-                    Book {item.name} <ArrowUpRight size={12} />
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-[#18181B] px-5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700">
+                    Book {item.name} ↗ ({item.price})
                   </a>
                 </motion.article>
               ))}
