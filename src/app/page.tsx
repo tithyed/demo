@@ -125,7 +125,7 @@ const packages = [
   },
   {
     name: "Full-Stack Launch",
-    href: CONTRA_URL,
+    href: "https://contra.com/s/2EeMXve2-full-stack-website-supabase-and-cloudflare-launch",
     price: "$180",
     delivery: "4-Day Delivery",
     description: "A complete, connected foundation for your product.",
